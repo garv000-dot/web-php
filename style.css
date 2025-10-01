@@ -1,0 +1,86 @@
+/* Base : Membuat variabale yang bisa dipanggil untuk merubah warna */
+:root {
+  --accent:#f39c12;
+  --dark:#111;
+  --muted:#777;
+  --bg:#f7f7f8;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  background:var(--bg);
+  color:#222;
+  line-height:1.5;
+}
+
+/* Navbar */
+.navbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 20px;
+  background:#222;
+  color:#fff;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.navbar .logo {
+  font-size:20px;
+  font-weight:bold;
+}
+
+.nav-links {
+  list-style:none;
+  display:flex;
+  gap:15px;
+}
+
+.nav-links li a {
+  color:#fff;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.nav-links li a:hover {
+  color:#ff9800;
+}
+
+.menu-toggle {
+  display:none;
+  cursor:pointer;
+  font-size:24px;
+  z-index:1100;
+}
+
+/* Mobile sidebar */
+@media(max-width:768px){
+  .nav-links {
+    display:flex;
+    flex-direction:column;
+    background:#333;
+    position:fixed;
+    top:0;
+    left:-250px;
+    width:250px;
+    height:100%;
+    padding:60px 20px;
+    transition:left 0.3s ease;
+  }
+
+  .nav-links.active {
+    left:0;
+  }
+
+  .menu-toggle {
+    display:block;
+  }
+}
